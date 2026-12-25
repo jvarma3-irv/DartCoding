@@ -1,0 +1,61 @@
+<main class="weather-page">
+  <header class="page-header">
+    <div class="brand-mark" aria-hidden="true">W</div>
+    <div>
+      <p class="eyebrow">LOCAL FORECAST</p>
+      <h1>Weather outlook</h1>
+    </div>
+    <span class="source-label">Live data</span>
+  </header>
+
+  <section class="forecast" aria-labelledby="forecast-heading">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">UPCOMING CONDITIONS</p>
+        <h2 id="forecast-heading">Daily forecast</h2>
+      </div>
+      <p class="row-count" *ngIf="!loading && !errorMessage">
+        {{ forecasts.length }} {{ forecasts.length === 1 ? 'day' : 'days' }}
+      </p>
+    </div>
+
+    <div class="status-panel" *ngIf="loading" role="status" aria-live="polite">
+      <span class="spinner" aria-hidden="true"></span>
+      <span>Loading weather data...</span>
+    </div>
+
+    <div class="error-panel" *ngIf="!loading && errorMessage" role="alert">
+      <p>{{ errorMessage }}</p>
+      <button type="button" class="retry-button" (click)="loadForecasts()">Try again</button>
+    </div>
+
+    <div class="table-wrap" *ngIf="!loading && !errorMessage && forecasts.length">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col" [attr.aria-sort]="sortKey === 'date' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'">
+              <button type="button" class="sort-button" (click)="sortBy('date')">Date <span aria-hidden="true">{{ sortKey === 'date' ? (sortDirection === 'asc' ? '↑' : '↓') : '↕' }}</span></button>
+            </th>
+            <th scope="col" [attr.aria-sort]="sortKey === 'minTemp' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'">
+              <button type="button" class="sort-button" (click)="sortBy('minTemp')">Min temp <span aria-hidden="true">{{ sortKey === 'minTemp' ? (sortDirection === 'asc' ? '↑' : '↓') : '↕' }}</span></button>
+            </th>
+            <th scope="col" [attr.aria-sort]="sortKey === 'maxTemp' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'">
+              <button type="button" class="sort-button" (click)="sortBy('maxTemp')">Max temp <span aria-hidden="true">{{ sortKey === 'maxTemp' ? (sortDirection === 'asc' ? '↑' : '↓') : '↕' }}</span></button>
+            </th>
+            <th scope="col">Precipitation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let forecast of sortedForecasts">
+            <td class="date-cell">{{ forecast.date ? (forecast.date | date:'mediumDate') : '—' }}</td>
+            <td>{{ forecast.minTemp === null ? '—' : forecast.minTemp + forecast.temperatureUnit }}</td>
+            <td class="max-temp">{{ forecast.maxTemp === null ? '—' : forecast.maxTemp + forecast.temperatureUnit }}</td>
+            <td>{{ forecast.precipitation === null ? '—' : forecast.precipitation + ' ' + forecast.precipitationUnit }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="empty-state" *ngIf="!loading && !errorMessage && forecasts.length === 0">No forecast data is available.</p>
+  </section>
+</main>

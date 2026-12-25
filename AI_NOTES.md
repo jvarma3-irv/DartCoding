@@ -34,14 +34,6 @@ existence check).
 For the valid date, it created the JSON file, teh API did not return the API content like Date Min Temperature in the response
 
 4. The initial API code, I am written, it was straight forward
-Go throught the logic and make correction where copilot failed.
+Gone throught the logic and make correction where copilot failed.
+Angular code, I generated using NPM. Styling and backend call, I used copilot
 
-
-. One concrete example where the AI’s suggestion was wrong or not ideal, and how you
-detected and corrected it.
-4. Parts of the solution where you chose to write code yourself rather than rely on AI, and
-why
-
-System.InvalidOperationException: An invalid request URI was provided. Either the request URI must be an absolute URI or BaseAddress must be set.
-   at System.Net.Http.HttpClient.PrepareRequestMessage(HttpRequestMessage request)
-   at System.Net.Http.HttpClient.SendAsync(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationToken cancellationToken)
