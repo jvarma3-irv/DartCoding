@@ -228,40 +228,6 @@ namespace WeatherBackendAPI.Controllers
             });
         }
 
-
-        // GET: api/<WeatherController>
-        //[HttpGet("forecastfordefaults")]
-        //public async Task<IActionResult> Get(
-        //    [FromQuery] double latitude = 32.78,
-        //    [FromQuery] double longitude = 96.8,
-        //    [FromQuery(Name = "start_date")] string startDate = "2021-02-27",
-        //    [FromQuery(Name = "end_date")] string endDate = "2021-02-27",
-        //    [FromQuery] string daily = "temperature_2m_max,temperature_2m_min,precipitation_sum",
-        //    [FromQuery] string timezone = "auto",
-        //    CancellationToken cancellationToken = default)
-        //{
-        //    var requestUrl =
-        //        $"v1/archive" +
-        //        $"?latitude={latitude}" +
-        //        $"&longitude={longitude}" +
-        //        $"&start_date={Uri.EscapeDataString(startDate)}" +
-        //        $"&end_date={Uri.EscapeDataString(endDate)}" +
-        //        $"&daily={Uri.EscapeDataString(daily)}" +
-        //        $"&timezone={Uri.EscapeDataString(timezone)}";
-
-            
-        //    using var response = await _httpClient.GetAsync(requestUrl, cancellationToken);
-        //    var responseContent = await response.Content.ReadAsStringAsync(cancellationToken);
-
-        //    return new ContentResult
-        //    {
-        //        StatusCode = (int)response.StatusCode,
-        //        ContentType = "application/json",
-        //        Content = responseContent
-        //    };
-        //}
-
-
         private static bool TryParseDate(string value, out DateOnly date)
         {
             var formats = new[]
