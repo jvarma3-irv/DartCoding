@@ -1,0 +1,7 @@
+﻿################################################################################
+# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+################################################################################
+
+/WeatherBackendAPI/obj
+/WeatherBackendAPI/bin/Debug/net8.0
+/.vs
